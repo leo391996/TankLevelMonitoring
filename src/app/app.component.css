@@ -1,0 +1,109 @@
+.tank-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  height:100%;
+}
+
+
+.tank-container {
+  position: relative;
+  width: 250px;
+  height: 150px;
+  border: 3px solid #000;
+  border-radius: 10px;
+  background-color: #f1f1f1;
+  overflow: hidden;
+}
+
+/* Water Fill Area */
+.water {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  overflow: hidden;
+  animation: rise 2s ease-in-out forwards;
+}
+
+/* Animated Wave SVG */
+.wave {
+  width: 200%;
+  height: 100px;
+  animation: wave 6s linear infinite;
+}
+
+.wave path {
+  fill: #00bcd4;
+}
+
+.normal .wave path {
+  fill: #00bcd4;
+}
+
+.warning .wave path {
+  fill: #ffc107;
+}
+
+.danger .wave path {
+  fill: #f44336;
+}
+
+/* Wave moving side-to-side */
+@keyframes wave {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-20%);
+  }
+}
+
+/* Water rising */
+@keyframes rise {
+  from {
+    height: 0%;
+  }
+  to {
+    height: var(--tankLevel, 50%);
+  }
+}
+
+.percentage-text {
+  position: absolute;
+  top: 10px;
+  width: 100%;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: #000;
+}
+
+.tank-name-below {
+  margin-top: 8px;
+  font-size: 18px;
+  color: #333;
+}
+/* Header & Footer Styling */
+.header {
+  background-color: #1976d2;
+  color: white;
+  padding: 0px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: bold;
+  border-bottom: 1px solid #004ba0;
+}
+
+.footer {
+  background-color: #eeeeee;
+  color: #333;
+  padding: 12px;
+  text-align: center;
+  font-size: 14px;
+  border-top: 2px solid #ccc;
+}
+
+

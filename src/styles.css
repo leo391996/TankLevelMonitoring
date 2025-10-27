@@ -1,1 +1,16 @@
 /* You can add global styles to this file, and also import other style files */
+/* These must be in your global styles.css */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Ensures app-root stretches full height */
+app-root {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
